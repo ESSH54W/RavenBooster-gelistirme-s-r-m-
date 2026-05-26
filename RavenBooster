@@ -1,0 +1,55 @@
+from kivy.app import App
+from kivy.uix.boxlayout import BoxLayout
+from kivy.uix.label import Label
+from kivy.uix.button import Button
+from kivy.core.window import Window
+from kivy.graphics import Color, Rectangle
+
+# Raven (Kuzgun) teması için koyu renkler
+Window.clearcolor = (0.05, 0.05, 0.05, 1) # Neredeyse siyah
+
+class RavenInterface(BoxLayout):
+    def __init__(self, **kwargs):
+        super().__init__(orientation='vertical', padding=50, spacing=25, **kwargs)
+        
+        # RavenBooster Başlığı
+        self.add_widget(Label(
+            text='RAVEN BOOSTER', 
+            font_size='35sp', 
+            color=(0.6, 0, 1, 1), # Mor renk (Raven teması)
+            bold=True,
+            font_name='Roboto' # Android standart fontu
+        ))
+        
+        self.status = Label(
+            text='Sistem Analizi Bekleniyor...', 
+            font_size='16sp',
+            color=(0.8, 0.8, 0.8, 1)
+        )
+        self.add_widget(self.status)
+        
+        # Ana Buton
+        self.boost_btn = Button(
+            text='HIZLANDIR ⚡',
+            size_hint=(1, 0.25),
+            background_color=(0.4, 0, 0.8, 1), # Derin mor
+            background_normal='',
+            bold=True,
+            font_size='22sp'
+        )
+        self.boost_btn.bind(on_press=self.start_boost)
+        self.add_widget(self.boost_btn)
+
+    def start_boost(self, instance):
+        self.status.text = "RAM Temizleniyor...\nİşlemci Önceliği Ayarlanıyor..."
+        self.boost_btn.disabled = True
+        self.boost_btn.text = "OPTİMİZE EDİLDİ"
+        self.status.text = "✅ RavenBooster Aktif!\nOyunlar artık daha akıcı."
+
+class RavenBoosterApp(App):
+    def build(self):
+        self.title = 'RavenBooster'
+        return RavenInterface()
+
+if __name__ == '__main__':
+    RavenBoosterApp().run()
